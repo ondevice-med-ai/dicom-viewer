@@ -1,0 +1,19 @@
+[project]
+name = "dicom-viewer"
+version = "0.0.0"
+description = "Read and view medical images on the user's device"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2", "pillow>=11", "pydicom>=3.0,<4"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers"
+markers = ["reading", "decoding", "export"]
