@@ -21,4 +21,10 @@ The tests for reading, decoding and export fail until those parts exist. You can
 
 **Never add real patient images, not even anonymised ones.** They can carry names in the file or in the picture, or make a person recognisable. Tests create their own images in code.
 
+## Contact
+
+Questions or ideas: [matteo.lai.97@gmail.com](mailto:matteo.lai.97@gmail.com). For errors and proposals, please open an issue, so that others can see it. **Never send patient data**, by email or in an issue.
+
+---
+
 Code is under [Apache-2.0](LICENSE).
