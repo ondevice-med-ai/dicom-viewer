@@ -10,7 +10,7 @@ It will **not** diagnose or segment. It is research software, not a medical devi
 
 ## Contribute
 
-Read [SPEC.md](SPEC.md). It says **what** the package must do and how the app connects to it. Only that connection is fixed: **how** to build the rest, and in which order, is up to you. Before you start, open a short issue with your approach and the main libraries, so we can spot problems early.
+Read [SPEC.md](SPEC.md). It says **what** the package must do and how the app connects to it. Only that connection is fixed: **how** to build the rest, and in which order, is up to you. Fork the repository and open a pull request. Open it early, as a draft, and name the main libraries: that way we can spot a problem, such as a viewer library that the app would block, before you have done much work.
 
 ```sh
 uv sync
