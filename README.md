@@ -1,12 +1,12 @@
 # dicom-viewer
 
-The package that opens medical images in the OnDevice Med AI app. It reads DICOM files on the user's own device and shows them as a doctor would view them, in 2D and, when the data allow it, in 3D. Nothing is uploaded.
+**Status: not usable yet.** The goals, the connection with the app and the first acceptance tests are defined. The implementation is open.
 
-The app installs this package directly. It is not a prototype or a benchmark: what is merged here is what patients will use.
+This package will open medical images in the OnDevice Med AI app. It will read DICOM files on the user's own device and show them as a doctor would view them, in 2D and, when the data allow it, in 3D. Nothing will be uploaded.
 
-It does **not** diagnose or segment. It is research software, not a medical device.
+It is not a prototype or a benchmark: the app will install this package. It will use only a numbered release that the maintainer has approved, so a merge does not reach patients by itself.
 
-**Status:** the goals, the connection with the app and the first acceptance tests are defined. The implementation is open.
+It will **not** diagnose or segment. It is research software, not a medical device.
 
 ## Contribute
 
@@ -17,7 +17,9 @@ uv sync
 uv run pytest
 ```
 
-The tests for reading, decoding and export fail until those parts exist. You can also help without writing code: try the viewer and tell us what a doctor needs.
+The tests for reading, decoding and export fail until those parts exist, so the automatic check skips them. When you implement a part, remove its marker from the last line of [`tests.yml`](.github/workflows/tests.yml) in the same pull request. The viewer has no tests yet: propose how to check it.
+
+**Doctors can help without writing code.** Read the [goals](SPEC.md#goals) and open an issue: what is missing, what is wrong, and what would make you distrust an image?
 
 **Never add real patient images, not even anonymised ones.** They can carry names in the file or in the picture, or make a person recognisable. Tests create their own images in code.
 
