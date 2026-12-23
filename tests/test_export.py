@@ -57,3 +57,36 @@ def test_16_bits_keep_differences_that_8_bits_lose(make):
 def test_text_inside_the_picture_is_declared(make, tag, expected):
     tags = {} if tag is None else {"BurnedInAnnotation": tag}
     assert export(make("1", **tags))[1]["text_in_image"] == expected
+
+
+def picture(path, **options):
+    return np.asarray(Image.open(io.BytesIO(export(path, **options)[0])).convert("L"))
+
+
+def test_the_window_is_in_real_values(make):
+    path = make("1", np.array([[0, 100], [200, 300]], "int16"), RescaleSlope=2, RescaleIntercept=-1000)
+    data, description = export(path, center=-700, width=600)
+    assert description["window"] == [-1000, -400] and description["clipped_share"] == 0
+    shades = np.asarray(Image.open(io.BytesIO(data)).convert("L"))
+    assert shades[0, 0] == 0 and shades[1, 1] == 255
+
+
+def test_monochrome1_is_shown_the_right_way_round(make):
+    path = make("1", np.array([[0, 100], [200, 300]], "int16"), PhotometricInterpretation="MONOCHROME1")
+    assert picture(path)[0, 0] == 255 and picture(path)[1, 1] == 0
+
+
+def test_only_the_visible_area_is_exported(make):
+    pixels = np.arange(40 * 60, dtype="int16").reshape(40, 60)
+    path = make("1", pixels)
+    whole, part = picture(path, center=1200, width=2400), picture(path, center=1200, width=2400, crop=(10, 5, 20, 8))
+    assert part.shape == (8, 20) and (part == whole[5:13, 10:30]).all()
+
+
+@pytest.mark.parametrize("orientation, plane", [
+    ([1, 0, 0, 0, 1, 0], "axial"), ([1, 0, 0, 0, 0, -1], "coronal"), ([0, 1, 0, 0, 0, -1], "sagittal"),
+    ([1, 0, 0, 0, 0.707107, 0.707107], "oblique"), (None, None),
+])
+def test_the_plane_is_described(make, orientation, plane):
+    tags = {"ImageOrientationPatient": orientation} if orientation else {}
+    assert export(make("1", **tags))[1]["plane"] == plane

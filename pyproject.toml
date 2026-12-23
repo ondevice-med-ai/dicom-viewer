@@ -16,4 +16,4 @@ build-backend = "hatchling.build"
 
 [tool.pytest.ini_options]
 addopts = "--strict-markers"
-markers = ["reading", "decoding", "export"]
+markers = ["reading", "decoding", "export", "viewer"]

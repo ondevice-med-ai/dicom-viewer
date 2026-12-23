@@ -18,4 +18,4 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
-      - run: uv run pytest -m "not reading and not decoding and not export"
+      - run: uv run pytest -m "not reading and not decoding and not export and not viewer"
