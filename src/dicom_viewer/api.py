@@ -81,8 +81,20 @@ def scan(folder: Path) -> Scan:
     raise NotImplementedError
 
 
+def extract_zip(archive: Path, destination: Path) -> None:
+    """Extract into an empty folder that the app creates, scans and deletes.
+
+    Raises DicomError("unsafe_archive") for a path outside the folder or a link, and DicomError("archive_too_large")
+    beyond a documented limit on files and extracted bytes. The limit counts real bytes, not the declared ones.
+    """
+    raise NotImplementedError
+
+
 def frame(path: Path, index: int = 0) -> Frame:
-    """Decode one frame. Only this frame is held in memory."""
+    """Decode one frame. Only this frame is held in memory.
+
+    The size in the header is checked first: too large is "unsupported_image", even if the file is also cut.
+    """
     raise NotImplementedError
 
 
@@ -92,9 +104,17 @@ def thumbnail(path: Path, size: int = 256) -> bytes:
 
 
 def export(path: Path, index: int = 0, *, center: float | None = None, width: float | None = None,
-           bits: int = 8, max_side: int | None = None) -> tuple[bytes, dict]:
+           bits: int = 8, max_side: int | None = None,
+           crop: tuple[int, int, int, int] | None = None) -> tuple[bytes, dict]:
     """A PNG for a multimodal model and a description of it, without patient data.
 
+    ``center`` and ``width`` are in real values, after slope and intercept, as in Frame. MONOCHROME1 is shown the
+    right way round. ``crop`` is x, y, width, height in original pixels, applied before ``max_side``.
     ``bits`` is 8 or 16, the highest the model accepts. The description states what was lost: see SPEC.md.
     """
     raise NotImplementedError
+
+
+def viewer_assets() -> Path:
+    """The folder with viewer.js, viewer.css and everything they need. The app serves it as it is."""
+    return Path(__file__).parent / "viewer"

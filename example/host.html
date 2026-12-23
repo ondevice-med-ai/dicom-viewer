@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example app</title>
+  <link rel="stylesheet" href="/some/folder/viewer.css">
+  <link rel="stylesheet" href="/host.css">
+  <script src="/some/folder/viewer.js" defer></script>
+  <script src="/host.js" defer></script>
+</head>
+<body>
+  <label>Language <select id="locale"><option>en</option><option>it</option><option>fr</option><option>es</option></select></label>
+  <button id="send" disabled>Send to model</button>
+  <button id="close" disabled>Close</button>
+  <ul id="studies"></ul>
+  <div id="viewer"></div>
+  <img id="sent" alt="">
+  <pre id="log"></pre>
+</body>
+</html>

@@ -10,14 +10,20 @@ It will **not** diagnose or segment. It is research software, not a medical devi
 
 ## Contribute
 
-Read [SPEC.md](SPEC.md). It says **what** the package must do and how the app connects to it. **How** to build it, and in which order, is up to you. Before you start, open a short issue with your approach and the main libraries, so we can spot problems early.
+Read [SPEC.md](SPEC.md). It says **what** the package must do and how the app connects to it. Only that connection is fixed: **how** to build the rest, and in which order, is up to you. Before you start, open a short issue with your approach and the main libraries, so we can spot problems early.
 
 ```sh
 uv sync
 uv run pytest
 ```
 
-The tests for reading, decoding and export fail until those parts exist, so the automatic check skips them. When you implement a part, remove its marker from the last line of [`tests.yml`](.github/workflows/tests.yml) in the same pull request. The viewer has no tests yet: propose how to check it.
+To see your work as the app will use it, run the [example app](example/) on a folder of DICOM files:
+
+```sh
+uv run python example/host.py path/to/folder
+```
+
+The tests for reading, decoding, export and the viewer fail until those parts exist, so the automatic check skips them. When you implement a part, remove its marker from the last line of [`tests.yml`](.github/workflows/tests.yml) in the same pull request. For the viewer, the tests only check that its files are ready to install. The real check is the example app.
 
 **Doctors can help without writing code.** Read the [goals](SPEC.md#goals) and open an issue: what is missing, what is wrong, and what would make you distrust an image?
 
