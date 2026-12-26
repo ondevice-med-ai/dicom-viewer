@@ -2,7 +2,7 @@
 
 **Status: not usable yet.** The goals, the connection with the app and the first acceptance tests are defined. The implementation is open.
 
-This package will open medical images in the OnDevice Med AI app. It will read DICOM files on the user's own device and show them as a doctor would view them, in 2D and, when the data allow it, in 3D. Nothing will be uploaded.
+This package will open medical images in the [OnDevice Med AI](https://github.com/ondevice-med-ai) app. It will read DICOM files on the user's own device and show them as a doctor would view them, in 2D and, when the data allow it, in 3D. Nothing will be uploaded.
 
 It is not a prototype or a benchmark: the app will install this package. It will use only a numbered release that the maintainer has approved, so a merge does not reach patients by itself.
 
